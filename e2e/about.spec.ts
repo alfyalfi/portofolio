@@ -23,7 +23,7 @@ test("about photo reveals through WebGL, then shows the sharp original", async (
   // is already compressed by hand)
   expect(
     await photo.evaluate((img: HTMLImageElement) => img.currentSrc),
-  ).toMatch(/achmad-daniel\.webp.*q=90/);
+  ).toMatch(/alfarizi\.jpg.*q=90/);
   expect(errors).toEqual([]);
 });
 

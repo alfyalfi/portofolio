@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const siteUrl = "https://achmaddaniel.nielcode.com";
+const siteUrl = "https://alfaristudio.my.id";
 const escapedSiteUrl = siteUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 test.describe("one URL for every language", () => {
@@ -92,7 +92,7 @@ test("search and AI crawler files are served", async ({ request }) => {
 
   const llms = await request.get("/llms.txt");
   expect(llms.status()).toBe(200);
-  expect(await llms.text()).toContain("# Achmad Daniel Syahputra");
+  expect(await llms.text()).toContain("# Alfaristudio Creative & M. Firdaus Alfarizi (Alfi)");
 });
 
 test("the intro ends on its last greeting, kept out of the page text", async ({

@@ -11,9 +11,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type Gl = typeof import("@/lib/gl");
 
-// Pixel-grid reveal from the Codrops "gsap-threejs" demo
-// (E:\Animmaster\Scroll Animation\11), shader copied with smaller squares: the
-// image appears top to bottom behind a band of random #242424 squares.
+// Pixel-grid reveal with small squares: the image appears top to bottom behind
+// a band of random #242424 squares.
 const fragment = /* glsl */ `
   precision highp float;
 
@@ -65,9 +64,8 @@ const fragment = /* glsl */ `
       vUv.y * ratio.y + (1.0 - ratio.y) * 0.5
     );
 
-    // generate grid. The demo divides by 20.; 10. halves the squares (Daniel,
-    // 2026-10-07). On screen a square is ~1.9x this value for the 2:3 photo
-    // at scale-125, so 10. draws ~19px squares.
+    // On screen a square is ~1.9x this value for the 2:3 photo at scale-125,
+    // so 10. draws ~19px squares.
     vec2 squareUvs = squaresGrid(coverUvs);
     float gridSize = floor(uContainerRes.x/10.);
     vec2 grid = vec2(floor(squareUvs.x*gridSize)/gridSize, floor(squareUvs.y*gridSize)/gridSize);

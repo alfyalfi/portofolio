@@ -1,10 +1,9 @@
 export type ShowcaseCategory =
   | "all"
   | "video"
-  | "property"
-  | "viral"
-  | "carousel"
+  | "cover"
   | "flyer"
+  | "carousel"
   | "analytics";
 
 export type ShowcaseItem = {
@@ -13,6 +12,7 @@ export type ShowcaseItem = {
   category: Exclude<ShowcaseCategory, "all">;
   src: string;
   poster?: string;
+  slides?: string[];
   aspect?: "portrait" | "wide";
   client: string;
   title: {
@@ -46,7 +46,7 @@ const materialItems: ShowcaseItem[] = [
     aspect: "portrait",
     client: "Alzafa Residence Tahap 3",
     title: { id: "Promo Tanah Kavling", en: "Land Plot Promotion" },
-    tag: { id: "Video Reels Properti", en: "Property Video Reel" },
+    tag: { id: "Video Reels", en: "Video Reel" },
   },
   {
     id: "reel-alzafa3-tarik",
@@ -57,7 +57,7 @@ const materialItems: ShowcaseItem[] = [
     aspect: "portrait",
     client: "Alzafa Residence Tahap 3",
     title: { id: "Tarik Promo Besar Alzafa 3", en: "Alzafa 3 Big Promotion" },
-    tag: { id: "Video Reels Properti", en: "Property Video Reel" },
+    tag: { id: "Video Reels", en: "Video Reel" },
   },
   {
     id: "reel-bir2-modal100rb",
@@ -66,9 +66,9 @@ const materialItems: ShowcaseItem[] = [
     src: "/assets/videos/reels/bir2-modal100rb.mp4",
     poster: "/assets/gallery/posters/bir2-modal100rb.webp",
     aspect: "portrait",
-    client: "BIR2",
-    title: { id: "Rumah Subsidi Modal 100 Ribu", en: "Affordable Home for Rp100K Down" },
-    tag: { id: "Video Reels Properti", en: "Property Video Reel" },
+    client: "Bukit Intan Residence 2",
+    title: { id: "Rumah Subsidi Modal 100 Ribu", en: "Rp100K Down Payment for a Subsidized Home" },
+    tag: { id: "Video Reels", en: "Video Reel" },
   },
   {
     id: "reel-ads-harigini",
@@ -77,80 +77,75 @@ const materialItems: ShowcaseItem[] = [
     src: "/assets/videos/reels/ads-harigini.mp4",
     poster: "/assets/gallery/posters/ads-harigini.webp",
     aspect: "portrait",
-    client: "The Ammaia Hills",
+    client: "Amanah Drive",
     title: { id: "Ads Hari Gini", en: "Ads Like This" },
-    tag: { id: "Video Reels Properti", en: "Property Video Reel" },
+    tag: { id: "Video Reels", en: "Video Reel" },
   },
   ...[
-    ["21tahun", "21 Tahun Berkarya", "Creative Campaign"],
-    ["alzafa3-artimerdeka", "Alzafa 3 — Promo Kemerdekaan", "Property Campaign"],
-    ["avana-mannequin", "Avana — Creative Campaign", "Property Campaign"],
-    ["bir4-sogokduit", "BIR4 — Sogok Duit", "Property Campaign"],
-    ["SPAM-LIVE-2", "Spam Live — Campaign Visual", "Content Creative"],
-  ].map(([id, title, tag]) => ({
+    ["21tahun", "Konten Belajar Mobil 21+", "21+ Driving Tips", "Amanah Drive"],
+    ["alzafa3-artimerdeka", "Promo Kemerdekaan Alzafa 3", "Alzafa 3 Independence Day Offer", "Alzafa Residence Tahap 3"],
+    ["avana-mannequin", "Mannequin Challenge Avana", "Avana Mannequin Challenge", "Avana Hills Palembang"],
+    ["bir4-sogokduit", "Tanya Alamat, Bukan Tarifnya", "Ask the Address, Not the Price", "Bukit Intan Residence 4"],
+    ["SPAM-LIVE-2", "Promo Live Amanah Drive", "Amanah Drive Live Promotion", "Amanah Drive"],
+  ].map(([id, titleId, titleEn, client]) => ({
     id: `cover-${id.toLowerCase().replaceAll(" ", "-")}`,
     type: "image" as const,
-    category: id.toLowerCase().includes("spam") ? ("viral" as const) : ("property" as const),
+    category: "cover" as const,
     src: `/assets/gallery/covers/${id}${id === "SPAM-LIVE-2" ? ".jpg" : ".png"}`,
     aspect: "portrait" as const,
-    client: id.toLowerCase().includes("bir") ? "BIR Property" : "RK Group Property",
-    title: { id: title, en: title },
-    tag: { id: tag, en: tag },
+    client,
+    title: { id: titleId, en: titleEn },
+    tag: { id: "Desain Cover", en: "Cover Design" },
   })),
   ...[
-    ...Array.from({ length: 5 }, (_, index) => ({
-      src: `/assets/gallery/carousel/Alzafa-3/${index + 1}.jpg`,
-      id: `alzafa3-${index + 1}`,
+    {
+      id: "alzafa3-social-carousel",
+      title: { id: "Carousel Edukasi & Promo Alzafa 3", en: "Alzafa 3 Campaign Carousel" },
       client: "Alzafa Residence Tahap 3",
-      title: `Alzafa 3 — Carousel ${index + 1}`,
-    })),
-    ...Array.from({ length: 5 }, (_, index) => ({
-      src: `/assets/gallery/carousel/BIR2/${index + 1}.${index === 3 ? "jpg" : "png"}`,
-      id: `bir2-${index + 1}`,
-      client: "BIR2",
-      title: `BIR2 — Carousel ${index + 1}`,
-    })),
-    ...Array.from({ length: 5 }, (_, index) => ({
-      src: `/assets/gallery/carousel/BIR2/wm (${index + 1}).jpg`,
-      id: `bir2-wm-${index + 1}`,
-      client: "BIR2",
-      title: `BIR2 — Carousel ${index + 1}`,
-    })),
-    ...Array.from({ length: 5 }, (_, index) => ({
-      src: `/assets/gallery/carousel/BIR4/crsl-bir4-${index + 1}.jpg`,
-      id: `bir4-${index + 1}`,
-      client: "BIR4",
-      title: `BIR4 — Carousel ${index + 1}`,
-    })),
-  ].map(({ src, id, client, title }) => ({
-    id: `carousel-${id}`,
+      slides: Array.from({ length: 5 }, (_, index) => `/assets/gallery/carousel/Alzafa-3/${index + 1}.jpg`),
+    },
+    {
+      id: "bir2-social-carousel",
+      title: { id: "Carousel Rumah Subsidi BIR2", en: "BIR2 Affordable Homes Carousel" },
+      client: "Bukit Intan Residence 2",
+      slides: Array.from({ length: 5 }, (_, index) => `/assets/gallery/carousel/BIR2/wm (${index + 1}).jpg`),
+    },
+    {
+      id: "bir4-social-carousel",
+      title: { id: "Carousel Rumah Subsidi BIR4", en: "BIR4 Affordable Homes Carousel" },
+      client: "Bukit Intan Residence 4",
+      slides: Array.from({ length: 5 }, (_, index) => `/assets/gallery/carousel/BIR4/crsl-bir4-${index + 1}.jpg`),
+    },
+  ].map(({ id, title, client, slides }) => ({
+    id,
     type: "image" as const,
     category: "carousel" as const,
-    src,
+    src: slides[0],
+    slides,
     aspect: "portrait" as const,
     client,
-    title: { id: title, en: title },
-    tag: { id: "Slide Carousel", en: "Carousel Slide" },
+    title,
+    tag: { id: `${slides.length} Slide Carousel`, en: `${slides.length}-Slide Carousel` },
   })),
   ...[
-    ["adha2026-v1.jpg", "Promo Iduladha 2026 — Versi 1", "RK Group Property"],
-    ["adha2026-v2.jpg", "Promo Iduladha 2026 — Versi 2", "RK Group Property"],
-    ["alzafa-cetak (P).jpg", "Flyer Cetak Alzafa", "Alzafa Residence Tahap 3"],
-    ["Alzafa3-81merdeka.jpg", "Alzafa 3 — Promo Kemerdekaan", "Alzafa Residence Tahap 3"],
-    ["avam-9gift-aug.jpg", "Avana — Promo Gift Agustus", "Avana Hills Palembang"],
-    ["avam-choice-aug-foot-blue.jpg", "Avana — Promo Pilihan Agustus", "Avana Hills Palembang"],
-    ["banner-bir2-belakang (1.75x2).jpg", "BIR2 — Banner Belakang", "BIR2"],
-    ["buat-capcut.jpg", "Materi Promo untuk CapCut", "RK Group Property"],
-    ["flyer-libur-ammaia.jpg", "Informasi Libur Ammaia", "The Ammaia Hills"],
-    ["simple-ads.jpg", "Simple Ads — Property Campaign", "RK Group Property"],
-  ].map(([file, title, client]) => ({
+    ["adha2026-v1.jpg", "Ucapan Iduladha 1447 H — Versi 1", "Eid al-Adha 1447 AH Greeting — V1", "RK Group Property"],
+    ["adha2026-v2.jpg", "Ucapan Iduladha 1447 H — Versi 2", "Eid al-Adha 1447 AH Greeting — V2", "RK Group Property"],
+    ["alzafa-cetak (P).jpg", "Flyer Cetak Alzafa Residence Tahap 3", "Alzafa Residence Phase 3 Print Flyer", "Alzafa Residence Tahap 3"],
+    ["Alzafa3-81merdeka.jpg", "Promo Kemerdekaan Alzafa 3", "Alzafa 3 Independence Day Offer", "Alzafa Residence Tahap 3"],
+    ["avam-9gift-aug.jpg", "Promo Hadiah Avana", "Avana Gift Promotion", "Avana Hills Palembang"],
+    ["avam-choice-aug-foot-blue.jpg", "Pilih Hunian Avana", "Choose Your Avana Home", "Avana Hills Palembang"],
+    ["banner-bir2-belakang (1.75x2).jpg", "Banner Bukit Intan Residence 2", "Bukit Intan Residence 2 Banner", "Bukit Intan Residence 2"],
+    ["buat-capcut.jpg", "Promo Bukit Intan Residence 2 Tahap 2", "BIR2 Phase 2 Promotion", "Bukit Intan Residence 2"],
+    ["flyer-libur-ammaia.jpg", "Informasi Libur The Ammaia Hills", "The Ammaia Hills Holiday Notice", "The Ammaia Hills"],
+    ["simple-ads.jpg", "Promo Alzafa Residence Tahap 3", "Alzafa Residence Phase 3 Offer", "Alzafa Residence Tahap 3"],
+  ].map(([file, titleId, titleEn, client]) => ({
     id: `flyer-${file.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}`,
     type: "image" as const,
     category: "flyer" as const,
     src: `/assets/gallery/flyers/${file}`,
     aspect: file.includes("banner") ? ("wide" as const) : ("portrait" as const),
     client,
-    title: { id: title, en: title },
+    title: { id: titleId, en: titleEn },
     tag: { id: "Flyer & Materi Promosi", en: "Flyer & Promotion" },
   })),
 ];
@@ -177,7 +172,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "avana-1m-hook",
     type: "image",
-    category: "property",
+    category: "cover",
     src: "/assets/images/avana-1m-aja.png",
     aspect: "portrait",
     client: "Avana Hills Palembang",
@@ -193,7 +188,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "avana-cinematic-poster",
     type: "image",
-    category: "property",
+    category: "cover",
     src: "/assets/images/cine-avan-100826.png",
     aspect: "portrait",
     client: "Avana Hills Palembang",
@@ -209,7 +204,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "ammaia-cinematic-cover",
     type: "image",
-    category: "property",
+    category: "cover",
     src: "/assets/images/ammaia-cine.png",
     aspect: "portrait",
     client: "The Ammaia Hills",
@@ -225,7 +220,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "ammaia-call-me",
     type: "image",
-    category: "property",
+    category: "cover",
     src: "/assets/images/ammaia-callme.png",
     aspect: "portrait",
     client: "The Ammaia Hills",
@@ -241,7 +236,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "ammaia-secret-promo",
     type: "image",
-    category: "property",
+    category: "cover",
     src: "/assets/images/ammaia-pesansekalilihat.png",
     aspect: "portrait",
     client: "The Ammaia Hills",
@@ -257,7 +252,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "alzafa-subsidi-komersil",
     type: "image",
-    category: "property",
+    category: "cover",
     src: "/assets/images/alzafa3-udahgila.png",
     aspect: "portrait",
     client: "Alzafa Residence Tahap 3",
@@ -273,7 +268,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "rk-tarik-promo",
     type: "image",
-    category: "property",
+    category: "cover",
     src: "/assets/images/alzafa3-tarik.png",
     aspect: "portrait",
     client: "RK Group Property",
@@ -289,7 +284,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "rk-jangan-flexing",
     type: "image",
-    category: "property",
+    category: "cover",
     src: "/assets/images/flexing.png",
     aspect: "portrait",
     client: "RK Group Property",
@@ -305,10 +300,10 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "viral-yang-difoto-kalah",
     type: "image",
-    category: "viral",
+    category: "cover",
     src: "/assets/images/bir2-fotokalah.png",
     aspect: "portrait",
-    client: "RK Group Creative",
+    client: "Bukit Intan Residence 2",
     title: {
       id: "Challenge: Yang Difoto Kalah!",
       en: "Challenge: Caught on Camera Loses!",
@@ -321,7 +316,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "amanah-spam-live",
     type: "image",
-    category: "viral",
+    category: "cover",
     src: "/assets/images/spam-live-1.png",
     aspect: "portrait",
     client: "Amanah Drive",
@@ -337,7 +332,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "amanah-tips-kopling",
     type: "image",
-    category: "viral",
+    category: "cover",
     src: "/assets/images/tips-rasa kopling.jpg",
     aspect: "portrait",
     client: "Amanah Drive",
@@ -353,7 +348,7 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "amanah-tips-posisi",
     type: "image",
-    category: "viral",
+    category: "cover",
     src: "/assets/images/tips-posisi.jpg",
     aspect: "portrait",
     client: "Amanah Drive",

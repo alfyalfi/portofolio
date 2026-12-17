@@ -59,11 +59,12 @@ type ShowcaseViewProps = {
       eyebrow?: string;
       title?: string;
       subtitle?: string;
-      categories?: Record<ShowcaseCategory, string>;
+      categories?: Partial<Record<ShowcaseCategory, string>>;
       play_video?: string;
       pause_video?: string;
       see_detail?: string;
       close_preview?: string;
+      brands?: { all?: string; rk?: string; other?: string };
     };
   };
 };
@@ -74,12 +75,107 @@ const defaultCategories: Record<
 > = {
   all: { id: "Semua Karya", en: "All Works" },
   video: { id: "Video & Reels", en: "Video & Reels" },
-  property: { id: "Kampanye Properti", en: "Property Campaigns" },
-  viral: { id: "Konten Viral", en: "Viral Content" },
-  carousel: { id: "Carousel", en: "Carousels" },
+  cover: { id: "Desain Cover", en: "Cover Designs" },
   flyer: { id: "Flyer & Promosi", en: "Flyers & Promotions" },
+  carousel: { id: "Carousel", en: "Carousels" },
   analytics: { id: "Data Iklan & GTM", en: "Ads & GTM Proof" },
 };
+
+function CarouselSlides({
+  slides,
+  alt,
+  sizes,
+  locale,
+}: {
+  slides: string[];
+  alt: string;
+  sizes: string;
+  locale: "id" | "en";
+}) {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: "120px" },
+    );
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (
+      !isVisible ||
+      slides.length < 2 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+    const timer = window.setInterval(
+      () => setActiveSlide((current) => (current + 1) % slides.length),
+      3800,
+    );
+    return () => window.clearInterval(timer);
+  }, [isVisible, slides.length]);
+
+  const move = (event: React.MouseEvent, direction: number) => {
+    event.stopPropagation();
+    setActiveSlide((current) => (current + direction + slides.length) % slides.length);
+  };
+
+  return (
+    <div ref={rootRef} className="relative size-full">
+      <Image
+        key={slides[activeSlide]}
+        src={slides[activeSlide]}
+        alt={`${alt} — ${activeSlide + 1} ${locale === "id" ? "dari" : "of"} ${slides.length}`}
+        fill
+        loading="lazy"
+        quality={80}
+        sizes={sizes}
+        className="object-contain p-2 md:p-4"
+      />
+      {slides.length > 1 && (
+        <>
+          <div className="absolute inset-x-0 bottom-3 z-20 flex items-center justify-center gap-2">
+            <button
+              type="button"
+              aria-label={locale === "id" ? "Slide sebelumnya" : "Previous slide"}
+              onClick={(event) => move(event, -1)}
+              className="grid size-8 place-items-center bg-[#0a0a0a]/80 text-white backdrop-blur-xs hover:bg-sky-400 hover:text-[#0a0a0a]"
+            >
+              ‹
+            </button>
+            <span className="bg-[#0a0a0a]/80 px-3 py-2 font-mono text-[10px] tracking-widest text-white">
+              {String(activeSlide + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              aria-label={locale === "id" ? "Slide berikutnya" : "Next slide"}
+              onClick={(event) => move(event, 1)}
+              className="grid size-8 place-items-center bg-[#0a0a0a]/80 text-white backdrop-blur-xs hover:bg-sky-400 hover:text-[#0a0a0a]"
+            >
+              ›
+            </button>
+          </div>
+          <div aria-hidden="true" className="absolute top-3 left-1/2 z-20 flex -translate-x-1/2 gap-1.5">
+            {slides.map((slide, index) => (
+              <span
+                key={slide}
+                className={cn(
+                  "h-0.5 w-5 transition-colors",
+                  index === activeSlide ? "bg-sky-400" : "bg-white/35",
+                )}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 // Asymmetric editorial column spans & vertical offsets (mirrors works.tsx staggered rhythm)
 const cardLayouts = [
@@ -121,22 +217,35 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
 
   const [activeCategory, setActiveCategory] =
     useState<ShowcaseCategory>("all");
+  const [activeBrand, setActiveBrand] = useState<"all" | "rk" | "other">("all");
   const [activeItem, setActiveItem] = useState<ShowcaseItem | null>(null);
   const [playingInlineId, setPlayingInlineId] = useState<string | null>(null);
   const [inlinePlaybackError, setInlinePlaybackError] = useState<string | null>(null);
 
-  const filteredItems =
-    activeCategory === "all"
-      ? showcaseItems
-      : showcaseItems.filter((item) => item.category === activeCategory);
+  const categoryOrder: Record<Exclude<ShowcaseCategory, "all">, number> = {
+    video: 0,
+    cover: 1,
+    flyer: 2,
+    carousel: 3,
+    analytics: 4,
+  };
+  const filteredItems = showcaseItems
+    .filter((item) => activeCategory === "all" || item.category === activeCategory)
+    .filter((item) =>
+      activeBrand === "all"
+        ? true
+        : activeBrand === "other"
+          ? item.client === "Amanah Drive"
+          : item.client !== "Amanah Drive",
+    )
+    .sort((a, b) => categoryOrder[a.category] - categoryOrder[b.category]);
 
   const categoryKeys: ShowcaseCategory[] = [
     "all",
     "video",
-    "property",
-    "carousel",
+    "cover",
     "flyer",
-    "viral",
+    "carousel",
     "analytics",
   ];
 
@@ -513,10 +622,14 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
           className={`${bebasNeue.className} ml-auto flex flex-wrap justify-end gap-x-[0.7em] overflow-x-clip pt-12 text-right text-[11vw] leading-[0.95] tracking-tight text-white/35 uppercase md:max-w-[85vw] md:pt-16 md:text-[5vw]`}
         >
           {categoryKeys.map((key) => {
-            const count =
-              key === "all"
-                ? showcaseItems.length
-                : showcaseItems.filter((i) => i.category === key).length;
+            const count = showcaseItems.filter(
+              (item) =>
+                (key === "all" || item.category === key) &&
+                (activeBrand === "all" ||
+                  (activeBrand === "other"
+                    ? item.client === "Amanah Drive"
+                    : item.client !== "Amanah Drive")),
+            ).length;
             const isActive = activeCategory === key;
             const label =
               lang?.showcase_section?.categories?.[key] ||
@@ -570,6 +683,37 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
             );
           })}
         </ul>
+
+        <div className="mt-5 flex flex-wrap items-center justify-end gap-3 text-[10px] uppercase tracking-[0.18em]">
+          <span className="mr-1 text-white/30">
+            {locale === "id" ? "Klien" : "Clients"}
+          </span>
+          {(["all", "rk", "other"] as const).map((key) => {
+            const label =
+              lang?.showcase_section?.brands?.[key] ||
+              (locale === "id"
+                ? { all: "Semua", rk: "RK Group", other: "Brand Lain" }[key]
+                : { all: "All", rk: "RK Group", other: "Other Brands" }[key]);
+            const active = activeBrand === key;
+            const count = showcaseItems.filter((item) =>
+              key === "all" ? true : key === "other" ? item.client === "Amanah Drive" : item.client !== "Amanah Drive",
+            ).length;
+            return (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setActiveBrand(key)}
+                className={cn(
+                  "border-b pb-1 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white",
+                  active ? "border-sky-400 text-white" : "border-white/15 text-white/40 hover:text-white/80",
+                )}
+              >
+                {label} <span className="font-mono text-sky-400/80">{String(count).padStart(2, "0")}</span>
+              </button>
+            );
+          })}
+        </div>
 
         {/* Asymmetric Staggered Gallery — Exact works.tsx Sky-400 Wipe + Overlapping Typography */}
         <div
@@ -634,7 +778,14 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
                     data-reveal-media
                     className="relative z-10 size-full overflow-hidden bg-neutral-950"
                   >
-                    {item.type === "video" ? (
+                    {item.slides ? (
+                      <CarouselSlides
+                        slides={item.slides}
+                        alt={item.title[locale]}
+                        sizes="(max-width: 768px) 88vw, 45vw"
+                        locale={locale}
+                      />
+                    ) : item.type === "video" ? (
                       <div data-reveal-zoom className="relative size-full">
                         <video
                           ref={(video) => {
@@ -688,7 +839,7 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
                           }
                           className={cn(
                             "scale-105",
-                            isWide || item.category === "carousel" || item.category === "flyer"
+                            isWide || item.category === "cover" || item.category === "flyer"
                               ? "object-contain p-2 md:p-4"
                               : "object-cover",
                           )}
@@ -808,7 +959,16 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
             onClick={(e) => e.stopPropagation()}
             className="relative my-auto flex max-h-[78vh] w-full items-center justify-center overflow-hidden py-4"
           >
-            {activeItem.type === "video" ? (
+            {activeItem.slides ? (
+              <div className="relative h-[72vh] w-full max-w-5xl">
+                <CarouselSlides
+                  slides={activeItem.slides}
+                  alt={activeItem.title[locale]}
+                  sizes="90vw"
+                  locale={locale}
+                />
+              </div>
+            ) : activeItem.type === "video" ? (
               <video
                 src={activeItem.src}
                 poster={activeItem.poster}

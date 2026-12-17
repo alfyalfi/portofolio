@@ -24,11 +24,15 @@
     "categories": {
       "all": "All Works",
       "video": "Video & Reels",
-      "property": "Property Campaigns",
-        "carousel": "Carousels",
-        "flyer": "Flyers & Promotions",
-      "viral": "Viral Content",
+      "cover": "Cover Designs",
+      "flyer": "Flyers & Promotions",
+      "carousel": "Carousels",
       "analytics": "Ads & GTM Proof"
+    },
+    "brands": {
+      "all": "All",
+      "rk": "RK Group",
+      "other": "Other Brands"
     },
     "play_video": "PLAY ▶",
     "pause_video": "PAUSE ❚❚",

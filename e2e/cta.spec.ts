@@ -84,17 +84,17 @@ test("the footer links to email, WhatsApp and the social profiles", async ({ pag
     "Let's work together",
   );
   await expect(
-    footer(page).getByRole("link", { name: "achmaddaniel@nielcode.com" }),
+    footer(page).getByRole("link", { name: "mfirdausalfarizi15@gmail.com" }),
   ).toHaveAttribute(
     "href",
-    "mailto:achmaddaniel@nielcode.com?subject=Let's%20work%20together",
+    "mailto:mfirdausalfarizi15@gmail.com?subject=Let's%20work%20together",
   );
   await expect(
-    footer(page).getByRole("link", { name: /^\+62 858-1428-7663/ }),
-  ).toHaveAttribute("href", "https://wa.me/6285814287663");
+    footer(page).getByRole("link", { name: /^\+62 896-9545-4020/ }),
+  ).toHaveAttribute("href", "https://wa.me/6289695454020");
 
-  for (const name of ["Instagram", "GitHub", "LinkedIn"]) {
-    // The handle is screen-reader-only text, e.g. "Instagram : @achmaddaniel__"
+  for (const name of ["Instagram"]) {
+    // The handle is screen-reader-only text, e.g. "Instagram : @alfy.alfi"
     const link = footer(page).getByRole("link", { name: new RegExp(`^${name} ?:`) });
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", /noopener/);

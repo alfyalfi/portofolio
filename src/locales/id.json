@@ -24,11 +24,15 @@
     "categories": {
       "all": "Semua Karya",
       "video": "Video & Reels",
-      "property": "Kampanye Properti",
-        "carousel": "Carousel",
-        "flyer": "Flyer & Promosi",
-      "viral": "Konten Viral",
+      "cover": "Desain Cover",
+      "flyer": "Flyer & Promosi",
+      "carousel": "Carousel",
       "analytics": "Data Iklan & GTM"
+    },
+    "brands": {
+      "all": "Semua",
+      "rk": "RK Group",
+      "other": "Brand Lain"
     },
     "play_video": "PUTAR ▶",
     "pause_video": "JEDA ❚❚",
