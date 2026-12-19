@@ -42,7 +42,7 @@ export default function Section(props: Props) {
 
   return (
     <section
-      className={`${blockSections.includes(props.id) ? "block" : "flex"} w-screen ${props.id === "hero" ? "" : `min-h-screen relative bg-[#0a0a0a] ${layer}`}`}
+      className={`${blockSections.includes(props.id) ? "block" : "flex"} w-full max-w-full ${props.id === "hero" ? "" : `min-h-screen relative bg-[#0a0a0a] ${layer}`}`}
     >
       <View lang={props.lang} />
     </section>

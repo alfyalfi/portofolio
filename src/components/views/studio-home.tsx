@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { bebasNeue } from "@/common/font";
 import { locales, type AppLocale } from "@/common/i18n";
@@ -216,12 +217,12 @@ export default function StudioHomeView({ lang }: { lang: any }) {
           </a>
 
           <div className="flex items-center gap-3 md:gap-5">
-            <a
+            <Link
               href="/portofolio"
               className="border-b border-white/30 pb-0.5 text-[11px] font-medium tracking-[0.18em] text-white/75 uppercase transition-colors hover:border-sky-400 hover:text-white md:text-xs"
             >
               {isId ? "Portofolio Founder ↗" : "Founder Portfolio ↗"}
-            </a>
+            </Link>
 
             <div className="flex items-center gap-2">
               {locales.map((loc) => (
@@ -277,7 +278,7 @@ export default function StudioHomeView({ lang }: { lang: any }) {
           <h1
             className={cn(
               bebasNeue.className,
-              "text-[18vw] leading-[0.82] tracking-tight text-white uppercase md:text-[12.5vw]",
+              "text-[16vw] leading-[0.88] tracking-tight text-white uppercase md:text-[12.5vw]",
             )}
           >
             <span className="block">ALFARISTUDIO</span>
@@ -316,7 +317,7 @@ export default function StudioHomeView({ lang }: { lang: any }) {
               />
             </a>
 
-            <a
+            <Link
               href="/portofolio"
               className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
@@ -328,7 +329,7 @@ export default function StudioHomeView({ lang }: { lang: any }) {
                     : "Explore Founder Portfolio"
                 }
               />
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -638,7 +639,7 @@ export default function StudioHomeView({ lang }: { lang: any }) {
                 : "Explore verified real estate & e-commerce case studies and the complete creative archive of M. Firdaus Alfarizi on the official portfolio."}
             </p>
 
-            <a
+            <Link
               href="/portofolio"
               className="group mt-8 inline-block focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
@@ -651,7 +652,7 @@ export default function StudioHomeView({ lang }: { lang: any }) {
                     : "Open Portfolio (/portofolio)"
                 }
               />
-            </a>
+            </Link>
           </div>
 
           <div className="divide-y divide-white/10 border-t border-white/15 md:col-span-7">

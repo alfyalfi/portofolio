@@ -18,10 +18,18 @@ type QuoteViewProps = {
   };
 };
 
-/** Scroll distance (px) of the text slide, the star growing, the CTA swap. */
-const SLIDE = 5000;
-const GROW = 1500;
-const SWAP = 1500;
+/** Keep the mobile quote cinematic without pinning the page for many screens. */
+const quoteScrollDistances = () => {
+  if (window.matchMedia("(max-width: 767.98px)").matches) {
+    return {
+      slide: window.innerHeight * 1.3,
+      grow: window.innerHeight * 0.6,
+      swap: window.innerHeight * 0.5,
+    };
+  }
+
+  return { slide: 5000, grow: 1500, swap: 1500 };
+};
 
 export default function QuoteView({ lang }: QuoteViewProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -35,7 +43,6 @@ export default function QuoteView({ lang }: QuoteViewProps) {
           const root = rootRef.current;
           const text = textRef.current;
           if (!root || !text) return;
-
           const media = gsap.matchMedia();
 
           // The section pins while the one-line text slides in from the right;
@@ -64,7 +71,10 @@ export default function QuoteView({ lang }: QuoteViewProps) {
               trigger: root,
               pin: true,
               start: "top top",
-              end: `+=${SLIDE + GROW + SWAP}`,
+              end: () => {
+                const { slide, grow, swap } = quoteScrollDistances();
+                return `+=${slide + grow + swap}`;
+              },
             });
 
             // Phase 1: the slide stops with the closing star in the middle of the
@@ -77,7 +87,7 @@ export default function QuoteView({ lang }: QuoteViewProps) {
               scrollTrigger: {
                 trigger: root,
                 start: "top top",
-                end: `+=${SLIDE}`,
+                end: () => `+=${quoteScrollDistances().slide}`,
                 scrub: true,
                 invalidateOnRefresh: true,
               },
@@ -98,8 +108,11 @@ export default function QuoteView({ lang }: QuoteViewProps) {
               ease: "power2.in",
               scrollTrigger: {
                 trigger: root,
-                start: () => pin.start + SLIDE,
-                end: () => pin.start + SLIDE + GROW,
+                start: () => pin.start + quoteScrollDistances().slide,
+                end: () => {
+                  const { slide, grow } = quoteScrollDistances();
+                  return pin.start + slide + grow;
+                },
                 scrub: true,
                 invalidateOnRefresh: true,
               },
@@ -126,7 +139,10 @@ export default function QuoteView({ lang }: QuoteViewProps) {
               stagger: 0.1,
               paused: true,
             });
-            const ctaStart = () => pin.start + SLIDE + GROW;
+            const ctaStart = () => {
+              const { slide, grow } = quoteScrollDistances();
+              return pin.start + slide + grow;
+            };
 
             // Scrolling back into the grow drops the text out fast. Reversing
             // the reveal would hold it in place for half a second (power4.out is

@@ -69,7 +69,9 @@ export default function WorksView({ lang }: WorksViewProps) {
               const distance = () =>
                 wide ? Math.max(0, track.scrollWidth - window.innerWidth) : 0;
               const stageScroll = () =>
-                motion ? window.innerHeight * STAGE_SCREENS : 0;
+                motion
+                  ? window.innerHeight * (wide ? STAGE_SCREENS : 1.25)
+                  : 0;
               // From below the screen to above it, or back
               const crossing = () => panel.offsetHeight + wall.offsetHeight;
 

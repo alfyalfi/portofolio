@@ -96,18 +96,20 @@ export default function HeroView({ lang }: { lang: any }) {
           if (!bg || !leftArea || !wrapper || !creative || !developer || !star)
             return;
 
-          // 1. Background & text layer stays pinned for 250% while the footer
+          // 1. Background & text layer stays pinned while the footer
           // and the next section slide over it (pinSpacing: false keeps it out of the flow).
           ScrollTrigger.create({
             trigger: bg,
             start: "top top",
-            end: "+=250%",
+            end: () =>
+              `+=${window.matchMedia("(max-width: 767.98px)").matches ? 70 : 250}%`,
             pin: true,
             pinSpacing: false,
             pinSpacer: bgSpacerRef.current,
           });
 
-          // 2. Footer layer is pinned for 150% and scrubs the hero timeline.
+          // 2. Footer layer scrubs the hero timeline. Keep the mobile transition
+          // short so the next section appears after a natural swipe or two.
           // When its pin ends the title is centered and the footer scrolls away.
           // refreshPriority: matchMedia rebuilds this trigger after later sections
           // exist (e.g. on phone rotation); its pin spacing must still be measured first.
@@ -117,7 +119,8 @@ export default function HeroView({ lang }: { lang: any }) {
               scrollTrigger: {
                 trigger: footerRef.current,
                 start: "top top",
-                end: "+=150%",
+                end: () =>
+                  `+=${window.matchMedia("(max-width: 767.98px)").matches ? 70 : 150}%`,
                 pin: true,
                 pinSpacer: footerSpacerRef.current,
                 scrub: 1,

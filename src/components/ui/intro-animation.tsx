@@ -97,15 +97,20 @@ export default function IntroAnimation() {
     // Done once the CSS has opened the curtain (maybe before this ran)
     document.body.style.overflow = "hidden";
     let disposed = false;
+    const unlockScroll = () => {
+      if (disposed) return;
+      window.clearTimeout(fallbackTimer);
+      document.body.style.overflow = "";
+      setIsActive(false);
+    };
+    const fallbackTimer = window.setTimeout(unlockScroll, openDelay + 2000);
     Promise.all(
       container.getAnimations({ subtree: true }).map((a) => a.finished),
     )
       .then(() => {
-        if (disposed) return;
-        document.body.style.overflow = "";
-        setIsActive(false);
+        unlockScroll();
       })
-      .catch(() => {}); // cancelled by a language switch
+      .catch(unlockScroll); // A cancelled animation must not leave the page locked
 
     const ctx = gsap.context(() => {}, container);
     const blocks = (half: keyof typeof halves) =>
@@ -150,6 +155,7 @@ export default function IntroAnimation() {
 
     return () => {
       disposed = true;
+      window.clearTimeout(fallbackTimer);
       document.body.style.overflow = "";
       window.removeEventListener("page-transition", handlePageTransition);
       ctx.revert();
@@ -160,7 +166,7 @@ export default function IntroAnimation() {
     <div
       ref={containerRef}
       data-testid="intro-curtain"
-      className={`fixed inset-0 z-9999 data-quick:[--open-delay:500ms] motion-reduce:hidden ${isActive ? "" : "hidden"}`}
+      className={`fixed inset-0 z-9999 data-quick:[--open-delay:500ms] max-md:[--open-delay:1200ms] motion-reduce:hidden ${isActive ? "" : "hidden"}`}
       aria-hidden="true"
       suppressHydrationWarning // quickOpen may add data-quick before hydration
     >
