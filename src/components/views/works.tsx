@@ -70,7 +70,7 @@ export default function WorksView({ lang }: WorksViewProps) {
                 wide ? Math.max(0, track.scrollWidth - window.innerWidth) : 0;
               const stageScroll = () =>
                 motion
-                  ? window.innerHeight * (wide ? STAGE_SCREENS : 1.25)
+                  ? window.innerHeight * (wide ? STAGE_SCREENS : 4)
                   : 0;
               // From below the screen to above it, or back
               const crossing = () => panel.offsetHeight + wall.offsetHeight;
@@ -277,7 +277,9 @@ export default function WorksView({ lang }: WorksViewProps) {
               </div>
 
               {/* Frameless Media Showcase (Original WebGL WorkImage) */}
-              <figure className="relative aspect-11/15 overflow-hidden">
+              <figure
+                className={`relative overflow-hidden ${work.aspect === "square" ? "aspect-square" : work.aspect === "wide" ? "aspect-16/10" : "aspect-11/15"}`}
+              >
                 <div
                   data-reveal-panel
                   aria-hidden="true"

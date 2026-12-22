@@ -13,7 +13,8 @@ export type ShowcaseItem = {
   src: string;
   poster?: string;
   slides?: string[];
-  aspect?: "portrait" | "wide";
+  animated?: boolean;
+  aspect?: "portrait" | "square" | "wide";
   client: string;
   title: {
     id: string;
@@ -70,34 +71,43 @@ const materialItems: ShowcaseItem[] = [
     title: { id: "Rumah Subsidi Modal 100 Ribu", en: "Rp100K Down Payment for a Subsidized Home" },
     tag: { id: "Video Reels", en: "Video Reel" },
   },
-  {
-    id: "reel-ads-harigini",
-    type: "video",
-    category: "video",
-    src: "/assets/videos/reels/ads-harigini.mp4",
-    poster: "/assets/gallery/posters/ads-harigini.webp",
-    aspect: "portrait",
-    client: "Amanah Drive",
-    title: { id: "Ads Hari Gini", en: "Ads Like This" },
-    tag: { id: "Video Reels", en: "Video Reel" },
-  },
   ...[
-    ["21tahun", "Konten Belajar Mobil 21+", "21+ Driving Tips", "Amanah Drive"],
     ["alzafa3-artimerdeka", "Promo Kemerdekaan Alzafa 3", "Alzafa 3 Independence Day Offer", "Alzafa Residence Tahap 3"],
     ["avana-mannequin", "Mannequin Challenge Avana", "Avana Mannequin Challenge", "Avana Hills Palembang"],
     ["bir4-sogokduit", "Tanya Alamat, Bukan Tarifnya", "Ask the Address, Not the Price", "Bukit Intan Residence 4"],
-    ["SPAM-LIVE-2", "Promo Live Amanah Drive", "Amanah Drive Live Promotion", "Amanah Drive"],
   ].map(([id, titleId, titleEn, client]) => ({
     id: `cover-${id.toLowerCase().replaceAll(" ", "-")}`,
     type: "image" as const,
     category: "cover" as const,
-    src: `/assets/gallery/covers/${id}${id === "SPAM-LIVE-2" ? ".jpg" : ".png"}`,
+    src: `/assets/gallery/covers/${id}.png`,
     aspect: "portrait" as const,
     client,
     title: { id: titleId, en: titleEn },
     tag: { id: "Desain Cover", en: "Cover Design" },
   })),
   ...[
+    {
+      id: "eltech-cctv-promotion-carousel",
+      title: { id: "Kampanye Paket CCTV", en: "CCTV Package Campaign" },
+      client: "CV Eltech Sriwijaya Abadi",
+      slides: [
+        "/assets/gallery/eltech/cctv-package-ahd.png",
+        "/assets/gallery/eltech/cctv-package-hikvision-red.png",
+        "/assets/gallery/eltech/cctv-package-hikvision-blue.png",
+      ],
+      aspect: "square" as const,
+    },
+    {
+      id: "eltech-product-catalog-carousel",
+      title: { id: "Katalog Produk CCTV & Aksesori", en: "CCTV & Accessories Catalog" },
+      client: "CV Eltech Sriwijaya Abadi",
+      slides: [
+        "/assets/gallery/eltech/catalog-cables-micro-sd.png",
+        "/assets/gallery/eltech/catalog-lan-bnc-accessories.png",
+        "/assets/gallery/eltech/catalog-cameras-power-adapters.png",
+      ],
+      aspect: "wide" as const,
+    },
     {
       id: "alzafa3-social-carousel",
       title: { id: "Carousel Edukasi & Promo Alzafa 3", en: "Alzafa 3 Campaign Carousel" },
@@ -116,13 +126,13 @@ const materialItems: ShowcaseItem[] = [
       client: "Bukit Intan Residence 4",
       slides: Array.from({ length: 5 }, (_, index) => `/assets/gallery/carousel/BIR4/crsl-bir4-${index + 1}.jpg`),
     },
-  ].map(({ id, title, client, slides }) => ({
+  ].map(({ id, title, client, slides, aspect }) => ({
     id,
     type: "image" as const,
     category: "carousel" as const,
     src: slides[0],
     slides,
-    aspect: "portrait" as const,
+    aspect: aspect ?? ("portrait" as const),
     client,
     title,
     tag: { id: `${slides.length} Slide Carousel`, en: `${slides.length}-Slide Carousel` },
@@ -148,6 +158,37 @@ const materialItems: ShowcaseItem[] = [
     title: { id: titleId, en: titleEn },
     tag: { id: "Flyer & Materi Promosi", en: "Flyer & Promotion" },
   })),
+  {
+    id: "eltech-storefront",
+    type: "image",
+    category: "analytics",
+    src: "/assets/gallery/eltech/rumah-elektronik-storefront.png",
+    aspect: "wide",
+    client: "CV Eltech Sriwijaya Abadi",
+    title: { id: "Tampilan Toko Marketplace", en: "Marketplace Storefront" },
+    tag: { id: "Operasional E-Commerce", en: "E-Commerce Operations" },
+  },
+  {
+    id: "eltech-store-performance",
+    type: "image",
+    category: "analytics",
+    src: "/assets/gallery/eltech/store-performance-funnel.webp",
+    aspect: "wide",
+    animated: true,
+    client: "CV Eltech Sriwijaya Abadi",
+    title: { id: "Performa & Funnel Toko", en: "Store Performance & Funnel" },
+    tag: { id: "Dashboard Toko", en: "Store Dashboard" },
+  },
+  {
+    id: "eltech-sales-dashboard",
+    type: "image",
+    category: "analytics",
+    src: "/assets/gallery/eltech/store-sales-dashboard.png",
+    aspect: "wide",
+    client: "CV Eltech Sriwijaya Abadi",
+    title: { id: "Dashboard Penjualan", en: "Sales Dashboard" },
+    tag: { id: "Analitik Penjualan", en: "Sales Analytics" },
+  },
 ];
 
 export const showcaseItems: ShowcaseItem[] = [
@@ -311,54 +352,6 @@ export const showcaseItems: ShowcaseItem[] = [
     tag: {
       id: "Konten Viral",
       en: "Viral Content",
-    },
-  },
-  {
-    id: "amanah-spam-live",
-    type: "image",
-    category: "cover",
-    src: "/assets/images/spam-live-1.png",
-    aspect: "portrait",
-    client: "Amanah Drive",
-    title: {
-      id: "SPAM LIVE — TikTok Live Campaign",
-      en: "SPAM LIVE — TikTok Live Campaign",
-    },
-    tag: {
-      id: "TikTok Live",
-      en: "TikTok Live",
-    },
-  },
-  {
-    id: "amanah-tips-kopling",
-    type: "image",
-    category: "cover",
-    src: "/assets/images/tips-rasa kopling.jpg",
-    aspect: "portrait",
-    client: "Amanah Drive",
-    title: {
-      id: "AutoTips Part 1: Titik Kopling",
-      en: "AutoTips Part 1: Clutch Control",
-    },
-    tag: {
-      id: "Edukasi Viral",
-      en: "Viral Education",
-    },
-  },
-  {
-    id: "amanah-tips-posisi",
-    type: "image",
-    category: "cover",
-    src: "/assets/images/tips-posisi.jpg",
-    aspect: "portrait",
-    client: "Amanah Drive",
-    title: {
-      id: "AutoTips Part 2: Posisi Lajur Mobil",
-      en: "AutoTips Part 2: Lane Positioning",
-    },
-    tag: {
-      id: "Edukasi Viral",
-      en: "Viral Education",
     },
   },
   {

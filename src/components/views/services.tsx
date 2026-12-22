@@ -40,7 +40,7 @@ const roles = [
   {
     name: "CONTENT CREATOR",
     shots: [
-      { src: "/assets/images/tips-posisi.jpg", place: "left-[14%] top-[5%]" },
+      { src: "/assets/images/brand-tiktok.jpg", place: "left-[14%] top-[5%]" },
       { src: "/assets/images/cine-avan-100826.png", place: "left-[62%] top-[5%]" },
       { src: "/assets/images/bir2-fotokalah.png", place: "left-[3%] bottom-[8%]" },
       { src: "/assets/images/brand-tiktok.jpg", place: "left-[56%] bottom-[9%]" },

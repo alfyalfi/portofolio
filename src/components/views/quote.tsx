@@ -22,9 +22,9 @@ type QuoteViewProps = {
 const quoteScrollDistances = () => {
   if (window.matchMedia("(max-width: 767.98px)").matches) {
     return {
-      slide: window.innerHeight * 1.3,
-      grow: window.innerHeight * 0.6,
-      swap: window.innerHeight * 0.5,
+      slide: window.innerHeight * 1.7,
+      grow: window.innerHeight * 1.1,
+      swap: window.innerHeight,
     };
   }
 

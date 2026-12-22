@@ -166,7 +166,7 @@ export default function IntroAnimation() {
     <div
       ref={containerRef}
       data-testid="intro-curtain"
-      className={`fixed inset-0 z-9999 data-quick:[--open-delay:500ms] max-md:[--open-delay:1200ms] motion-reduce:hidden ${isActive ? "" : "hidden"}`}
+      className={`fixed inset-0 z-9999 data-quick:[--open-delay:500ms] motion-reduce:hidden ${isActive ? "" : "hidden"}`}
       aria-hidden="true"
       suppressHydrationWarning // quickOpen may add data-quick before hydration
     >

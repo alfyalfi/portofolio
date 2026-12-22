@@ -35,6 +35,7 @@ export type Work = {
   href: string;
   image: string;
   hoverImage: string;
+  aspect?: "portrait" | "square" | "wide";
   hoverBackground: string;
   tagline: {
     id: string;
@@ -197,8 +198,9 @@ export const works: Work[] = [
     title: "CV Eltech Sriwijaya Abadi — Omnichannel E-Commerce & Retail Growth",
     category: "Marketplace Ads & Omnichannel Sales",
     href: "#contact",
-    image: "/assets/images/work-omnichannel-growth.jpg",
-    hoverImage: "/assets/images/meta-dashboard-1.jpg",
+    image: "/assets/gallery/eltech/cctv-package-hikvision-blue.png",
+    hoverImage: "/assets/gallery/eltech/cctv-package-hikvision-red.png",
+    aspect: "square",
     hoverBackground: "#0f172a",
     tagline: {
       id: "Transformasi penjualan perangkat CCTV & pendingin ruangan dari toko fisik ke ekosistem marketplace & digital beromset tinggi.",
@@ -283,118 +285,10 @@ export const works: Work[] = [
       "Rumah AC",
     ],
   },
-  {
-    id: 3,
-    period: "2021 — 2023",
-    theme: {
-      id: "Creative Content & Media Viral",
-      en: "Creative Content & Viral Media",
-    },
-    client: "Driving Academy & Brand Lokal",
-    role: {
-      id: "Personal Content Creator & Local Influencer",
-      en: "Personal Content Creator & Local Influencer",
-    },
-    company: {
-      id: "Independent / Local Influencer",
-      en: "Independent / Local Influencer",
-    },
-    subCompany: {
-      id: "Palembang Creative Media",
-      en: "Palembang Creative Media",
-    },
-    title: "Viral Media & Brand Growth Strategy — Konten Edukasi Berkonversi",
-    category: "Short-Form Video & Organic Growth",
-    href: "#contact",
-    image: "/assets/images/tips-posisi.jpg",
-    hoverImage: "/assets/images/brand-tiktok.jpg",
-    hoverBackground: "#0e7490",
-    tagline: {
-      id: "Menciptakan serial konten video edukatif viral dengan hook psikologis yang melipatgandakan pendaftaran siswa baru secara organik.",
-      en: "Crafting viral educational tutorials with psychological hooks, multiplying organic customer acquisitions.",
-    },
-    problem: {
-      id: "Bisnis kursus mengemudi dan brand lokal mengalami penurunan atensi audiens karena promosi konvensional yang kaku, membosankan, dan terus dilewati oleh pengguna media sosial muda di timeline TikTok & Instagram.",
-      en: "Driving academies and local commercial brands experienced audience fatigue due to rigid promotional formats repeatedly skipped on fast-moving TikTok and Instagram feeds.",
-    },
-    strategy: {
-      id: "Merancang konten video vertikal berbasis empati: menjawab kecemasan terbesar pemula saat belajar menyetir ('tips rasa kopling', 'posisi duduk anti tegang') dengan hook 3 detik awal yang kuat, storytelling santai khas lokal, dan ritme editing dinamis.",
-      en: "Engineered high-empathy vertical video series addressing beginners' greatest road anxieties with sharp 3-second tension hooks, relatable conversational storytelling, and dynamic rhythmic editing.",
-      points: {
-        id: [
-          "Riset pain points emosional terbesar audiens pemula saat belajar menyetir",
-          "Hook 3 detik pertama pencegah scroll dengan visual demonstrasi langsung",
-          "Call to action organik yang memicu ratusan komentar, shares, dan bookmark",
-        ],
-        en: [
-          "Targeted research on beginners' emotional road anxieties and hesitation points",
-          "Thumb-stopping 3-second visual demonstration hooks preventing scroll-past",
-          "Organic conversation-starter CTAs driving hundreds of saves and shares",
-        ],
-      },
-    },
-    metrics: [
-      {
-        value: "2.8M+",
-        label: {
-          id: "Organic Video Views",
-          en: "Organic Video Views",
-        },
-        sublabel: {
-          id: "Jangkauan Viral Tanpa Budget Iklan",
-          en: "Zero-Ad-Spend Viral Reach",
-        },
-      },
-      {
-        value: "+310%",
-        label: {
-          id: "Pendaftaran Siswa Baru",
-          en: "New Student Enrollment",
-        },
-        sublabel: {
-          id: "Peningkatan Akuisisi Organik",
-          en: "Inbound Organic Inquiries",
-        },
-      },
-      {
-        value: "8.6%",
-        label: {
-          id: "Average Engagement",
-          en: "Average Engagement",
-        },
-        sublabel: {
-          id: "Interaksi Aktif Komunitas",
-          en: "High Retention & Comment Rate",
-        },
-      },
-    ],
-    description: {
-      id: "Membangun personal branding dan memproduksi konten digital kreatif di TikTok & Instagram, berkolaborasi dengan berbagai brand & bisnis lokal Palembang untuk mendongkrak brand awareness serta engagement audiens.",
-      en: "Built personal branding and produced creative viral short-form content across TikTok & Instagram, collaborating with local brands and businesses to drive organic reach and high audience engagement.",
-    },
-    highlights: {
-      id: [
-        "Serial video viral tutorial menyetir dengan retensi tontonan di atas 70%",
-        "Lonjakan pendaftaran siswa kursus mengemudi secara organik tanpa biaya iklan berlebih",
-        "Kemitraan endorsement sukses dengan brand lokal dan UMKM Palembang",
-      ],
-      en: [
-        "Viral driving tutorial series achieving over 70% average watch retention",
-        "Massive surge in student academy registrations with zero paid ad reliance",
-        "Successful promotional endorsement partnerships with local commercial brands",
-      ],
-    },
-    tags: [
-      "TikTok & Reels Viral",
-      "CapCut & Premiere",
-      "Psychological Hooks",
-      "Storytelling",
-      "Organic Acquisition",
-    ],
-  },
+
 ];
 
-/** Every work picture, once, plus authentic Meta campaign analytics & visual assets. */
+/** Work imagery used by the cards and the flying archive ring. */
 export const workPictures = [
   ...new Set([
     ...works.flatMap(({ image, hoverImage }) => [image, hoverImage]),
@@ -405,7 +299,6 @@ export const workPictures = [
     "/assets/images/ammaia-pesansekalilihat.png",
     "/assets/images/alzafa3-tarik.png",
     "/assets/images/bir2-fotokalah.png",
-    "/assets/images/spam-live-1.png",
     "/assets/images/flexing.png",
     "/assets/images/brand-meta.jpg",
     "/assets/images/brand-f.png",
@@ -413,7 +306,15 @@ export const workPictures = [
     "/assets/images/cert-google-ads.png",
     "/assets/images/cert-hubspot.png",
     "/assets/images/ammaia-cine.png",
-    "/assets/images/tips-rasa kopling.jpg",
     "/assets/images/meta-dashboard-2.jpg",
+    "/assets/gallery/eltech/rumah-elektronik-storefront.png",
+    "/assets/gallery/eltech/cctv-package-ahd.png",
+    "/assets/gallery/eltech/cctv-package-hikvision-red.png",
+    "/assets/gallery/eltech/cctv-package-hikvision-blue.png",
+    "/assets/gallery/eltech/catalog-cables-micro-sd.png",
+    "/assets/gallery/eltech/catalog-lan-bnc-accessories.png",
+    "/assets/gallery/eltech/catalog-cameras-power-adapters.png",
+    "/assets/gallery/eltech/store-performance-funnel.webp",
+    "/assets/gallery/eltech/store-sales-dashboard.png",
   ]),
 ];

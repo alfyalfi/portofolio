@@ -102,7 +102,7 @@ export default function HeroView({ lang }: { lang: any }) {
             trigger: bg,
             start: "top top",
             end: () =>
-              `+=${window.matchMedia("(max-width: 767.98px)").matches ? 70 : 250}%`,
+              `+=${window.matchMedia("(max-width: 767.98px)").matches ? 180 : 250}%`,
             pin: true,
             pinSpacing: false,
             pinSpacer: bgSpacerRef.current,
@@ -120,7 +120,7 @@ export default function HeroView({ lang }: { lang: any }) {
                 trigger: footerRef.current,
                 start: "top top",
                 end: () =>
-                  `+=${window.matchMedia("(max-width: 767.98px)").matches ? 70 : 150}%`,
+                  `+=${window.matchMedia("(max-width: 767.98px)").matches ? 120 : 150}%`,
                 pin: true,
                 pinSpacer: footerSpacerRef.current,
                 scrub: 1,

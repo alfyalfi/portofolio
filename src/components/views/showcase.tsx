@@ -191,6 +191,8 @@ const reducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const isRkGroupClient = (client: string) => client.includes("RK Group");
+
 // Same word-roll animation as services.tsx: grey word rolls up, white copy rises behind it
 const rollWords = (el: Element, on: boolean) => {
   const still = reducedMotion();
@@ -235,8 +237,8 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
       activeBrand === "all"
         ? true
         : activeBrand === "other"
-          ? item.client === "Amanah Drive"
-          : item.client !== "Amanah Drive",
+          ? !isRkGroupClient(item.client)
+          : isRkGroupClient(item.client),
     )
     .sort((a, b) => categoryOrder[a.category] - categoryOrder[b.category]);
 
@@ -627,8 +629,8 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
                 (key === "all" || item.category === key) &&
                 (activeBrand === "all" ||
                   (activeBrand === "other"
-                    ? item.client === "Amanah Drive"
-                    : item.client !== "Amanah Drive")),
+                    ? !isRkGroupClient(item.client)
+                    : isRkGroupClient(item.client))),
             ).length;
             const isActive = activeCategory === key;
             const label =
@@ -696,7 +698,11 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
                 : { all: "All", rk: "RK Group", other: "Other Brands" }[key]);
             const active = activeBrand === key;
             const count = showcaseItems.filter((item) =>
-              key === "all" ? true : key === "other" ? item.client === "Amanah Drive" : item.client !== "Amanah Drive",
+              key === "all"
+                ? true
+                : key === "other"
+                  ? !isRkGroupClient(item.client)
+                  : isRkGroupClient(item.client),
             ).length;
             return (
               <button
@@ -722,6 +728,7 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
         >
           {filteredItems.map((item, index) => {
             const isWide = item.aspect === "wide";
+            const isSquare = item.aspect === "square";
             const displayIndex = String(index + 1).padStart(2, "0");
             const layoutClass = isWide
               ? index % 2 === 0
@@ -764,7 +771,7 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
                   }}
                   className={cn(
                     "relative w-full cursor-pointer overflow-hidden bg-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-white",
-                    isWide ? "aspect-16/10" : "aspect-11/15",
+                    isWide ? "aspect-16/10" : isSquare ? "aspect-square" : "aspect-11/15",
                   )}
                 >
                   {/* Sky-400 panel wipes up first, then the image wipes over it */}
@@ -832,6 +839,7 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
                           fill
                           loading="lazy"
                           quality={80}
+                          unoptimized={item.animated}
                           sizes={
                             isWide
                               ? "(max-width: 768px) 90vw, 65vw"
@@ -839,7 +847,10 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
                           }
                           className={cn(
                             "scale-105",
-                            isWide || item.category === "cover" || item.category === "flyer"
+                            isWide ||
+                            item.category === "analytics" ||
+                            item.category === "cover" ||
+                            item.category === "flyer"
                               ? "object-contain p-2 md:p-4"
                               : "object-cover",
                           )}
@@ -847,11 +858,12 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
                       </div>
                     )}
 
-                    {/* Bottom Shade for Overlapping Title (exact works.tsx treatment) */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-[#0a0a0a]/85 via-[#0a0a0a]/30 to-transparent"
-                    />
+                    {item.type === "video" && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-[#0a0a0a]/85 via-[#0a0a0a]/30 to-transparent"
+                      />
+                    )}
                   </div>
                 </figure>
 
@@ -985,6 +997,7 @@ export default function ShowcaseView({ lang }: ShowcaseViewProps) {
                   alt={activeItem.title[locale]}
                   fill
                   quality={90}
+                  unoptimized={activeItem.animated}
                   sizes="90vw"
                   className="object-contain"
                 />

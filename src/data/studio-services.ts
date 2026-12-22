@@ -227,8 +227,8 @@ export const studioServices: StudioService[] = [
         en: "Total Verified Leads",
       },
     },
-    image: "/assets/images/spam-live-1.png",
-    hoverImage: "/assets/images/tips-posisi.jpg",
+    image: "/assets/images/work-creative-funnel.jpg",
+    hoverImage: "/assets/images/brand-tiktok.jpg",
   },
 ];
 
