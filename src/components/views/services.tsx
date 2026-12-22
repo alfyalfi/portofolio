@@ -12,39 +12,32 @@ import Image from "next/image";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// `place` is relative to the section. A picture is at most 12% wide and 24%
-// tall: keep them further apart than that so they don't overlap.
-// shortcut: `src` reuses the work images as placeholders, swap in the 1:1
-// pictures once they exist
+// `place` is relative to the section. The varied stills come from distinct
+// recorded work videos, so the floating collage stays photographic and avoids
+// repeating one dashboard or logo across all three rows.
 const roles = [
   {
     name: "DIGITAL MARKETING",
     shots: [
-      { src: "/assets/images/avana-1m-aja.png", place: "left-[2%] top-[6%]" },
-      { src: "/assets/images/dashboard-avana.jpg", place: "left-[32%] top-[14%]" },
-      { src: "/assets/images/ammaia-callme.png", place: "right-[2%] top-[11%]" },
-      { src: "/assets/images/brand-f.png", place: "left-[75%] top-[52%]" },
-      { src: "/assets/images/alfarizi.jpg", place: "left-[8%] bottom-[6%]" },
+      { src: "/assets/gallery/captures/hl-goat-moment.webp", place: "left-[4%] top-[8%]" },
+      { src: "/assets/gallery/captures/alzafa3-land-moment.webp", place: "right-[4%] top-[18%]" },
+      { src: "/assets/gallery/captures/alzafa3-promo-moment-03.webp", place: "left-[12%] bottom-[8%]" },
     ],
   },
   {
     name: "ADS SPECIALIST",
     shots: [
-      { src: "/assets/images/brand-meta.jpg", place: "left-[6%] top-[30%]" },
-      { src: "/assets/images/dashboard-ammaia.jpg", place: "left-[58%] top-[16%]" },
-      { src: "/assets/images/alzafa3-udahgila.png", place: "right-[3%] top-[8%]" },
-      { src: "/assets/images/dashboard-alzafa.jpg", place: "right-[4%] bottom-[8%]" },
-      { src: "/assets/images/alfarizi.jpg", place: "left-[24%] bottom-[6%]" },
+      { src: "/assets/gallery/captures/bir2-home-moment.webp", place: "left-[2%] top-[24%]" },
+      { src: "/assets/gallery/captures/avana-home-moment-02.webp", place: "right-[4%] top-[7%]" },
+      { src: "/assets/gallery/captures/hl-goat-moment-03.webp", place: "right-[8%] bottom-[8%]" },
     ],
   },
   {
     name: "CONTENT CREATOR",
     shots: [
-      { src: "/assets/images/brand-tiktok.jpg", place: "left-[14%] top-[5%]" },
-      { src: "/assets/images/cine-avan-100826.png", place: "left-[62%] top-[5%]" },
-      { src: "/assets/images/bir2-fotokalah.png", place: "left-[3%] bottom-[8%]" },
-      { src: "/assets/images/brand-tiktok.jpg", place: "left-[56%] bottom-[9%]" },
-      { src: "/assets/images/alfarizi.jpg", place: "right-[3%] top-[44%]" },
+      { src: "/assets/gallery/captures/alzafa3-promo-moment.webp", place: "left-[10%] top-[5%]" },
+      { src: "/assets/gallery/captures/bir2-home-moment-02.webp", place: "left-[3%] bottom-[8%]" },
+      { src: "/assets/gallery/captures/avana-home-moment.webp", place: "right-[3%] top-[38%]" },
     ],
   },
 ];

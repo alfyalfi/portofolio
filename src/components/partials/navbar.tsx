@@ -2,6 +2,7 @@
 
 import { locales, type AppLocale } from "@/common/i18n";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function NavigationBar({ lang }: { lang: AppLocale }) {
   const isId = lang === "id";
@@ -19,11 +20,11 @@ export default function NavigationBar({ lang }: { lang: AppLocale }) {
         >
           <div className="relative size-10 md:size-11 overflow-hidden rounded-xl shadow-[0_0_20px_rgba(56,189,248,0.35)] transition-transform duration-300 group-hover:scale-105">
             <Image
-              src="/assets/images/brand-f.png"
+              src="/assets/images/alfaristudio-logo.svg"
               alt="M. Firdaus Alfarizi"
               fill
               sizes="44px"
-              className="object-cover"
+              className="object-contain"
               priority
             />
           </div>
@@ -38,12 +39,12 @@ export default function NavigationBar({ lang }: { lang: AppLocale }) {
         </a>
 
         <div className="flex items-center justify-center text-center gap-3 md:gap-5">
-          <a
+          <Link
             href="/"
             className="border-b border-white/30 pb-0.5 text-[11px] md:text-xs font-medium tracking-[0.18em] text-white/75 uppercase transition-colors hover:border-sky-400 hover:text-white"
           >
             {isId ? "← Alfaristudio Creative" : "← Alfaristudio Home"}
-          </a>
+          </Link>
 
           {/* Every language shares one URL, so these switch the language in
               place (intro-animation.tsx closes the curtain, then reloads) */}

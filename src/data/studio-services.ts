@@ -67,8 +67,8 @@ export const studioServices: StudioService[] = [
         en: "Lowest Verified CPL",
       },
     },
-    image: "/assets/images/dashboard-ammaia.jpg",
-    hoverImage: "/assets/images/dashboard-alzafa.jpg",
+    image: "/assets/gallery/captures/alzafa3-land-moment-02.webp",
+    hoverImage: "/assets/gallery/captures/avana-home-moment-03.webp",
   },
   {
     id: "creative-production",
@@ -227,8 +227,8 @@ export const studioServices: StudioService[] = [
         en: "Total Verified Leads",
       },
     },
-    image: "/assets/images/work-creative-funnel.jpg",
-    hoverImage: "/assets/images/brand-tiktok.jpg",
+    image: "/assets/gallery/captures/hl-goat-moment-02.webp",
+    hoverImage: "/assets/gallery/captures/alzafa3-promo-moment-02.webp",
   },
 ];
 

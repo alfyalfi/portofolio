@@ -117,9 +117,9 @@ export function buildSeoMetadata({ lang }: { lang: AppLocale }): Metadata {
       telephone: false,
     },
     icons: {
-      icon: [{ url: "/assets/images/brand-f.png", type: "image/png" }],
-      shortcut: "/assets/images/brand-f.png",
-      apple: "/assets/images/brand-f.png",
+      icon: [{ url: "/assets/images/alfaristudio-logo.svg", type: "image/svg+xml" }],
+      shortcut: "/assets/images/alfaristudio-logo.svg",
+      apple: "/assets/images/alfaristudio-logo.svg",
     },
     alternates: { canonical: "/portofolio" },
     openGraph: {
